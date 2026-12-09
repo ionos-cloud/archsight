@@ -48,7 +48,7 @@ class GiteaHandlerTest < Minitest::Test
     ENV.delete("GITEA_TOKEN")
     error = assert_raises(RuntimeError) { create_handler(org: "test-org").execute }
 
-    assert_equal "Missing required environment variable: GITEA_TOKEN", error.message
+    assert_equal "Missing token: set GITEA_TOKEN, ARCHSIGHT_GITEA_TOKEN or gitea.token / gitea.token_command in the user config", error.message
   end
 
   def test_missing_host_raises_error

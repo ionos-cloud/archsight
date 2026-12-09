@@ -28,7 +28,7 @@ class JiraMetricsHandlerTest < Minitest::Test
     handler = create_handler(host: "jira.example.com")
 
     error = assert_raises(RuntimeError) { handler.execute }
-    assert_equal "Missing required environment variable: JIRA_TOKEN", error.message
+    assert_equal "Missing token: set JIRA_TOKEN, ARCHSIGHT_JIRA_TOKEN or jira.token / jira.token_command in the user config", error.message
   end
 
   def test_missing_host_config_raises_error

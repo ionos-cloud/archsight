@@ -452,7 +452,7 @@ class Archsight::Import::Executor
   # Variables of `import/config/requiredEnv` that are not set (or blank)
   def missing_environment(import)
     names = import.annotations["import/config/requiredEnv"].to_s.split(",").map(&:strip).reject(&:empty?)
-    names.select { |name| ENV[name].to_s.strip.empty? }
+    names.select { |name| Archsight::UserConfig.token_for_variable(name).nil? }
   end
 
   # Delete the files an earlier run of the import wrote (`generated/outputs`) that this run did not write again

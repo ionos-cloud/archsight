@@ -13,11 +13,12 @@ require_relative "cache_pruner"
 # GitLab handler - lists repositories from a GitLab instance and generates child Import resources
 #
 # Configuration:
-#   import/config/host - GitLab host (e.g., gitlab.company.com)
+#   import/config/host - GitLab host (e.g., gitlab.company.com); default: `gitlab.host` of the user config
 #   import/config/exploreGroups - If "true", explore all visible groups (default: false)
 #   import/config/perPage - API pagination page size (default: 100)
 #   import/config/verifySSL - If "false", disable SSL verification (default: true)
-#   import/config/sslFingerprint - SSL certificate fingerprint for pinning (SHA256, colon-separated hex)
+#   import/config/sslFingerprint - SSL certificate fingerprint for pinning (SHA256, colon-separated hex);
+#     default: `gitlab.fingerprint` of the user config, used only for the host `gitlab.host` names (or any host if that is unset)
 #   import/config/repoOutputPath - Output path for repository handler results (e.g., "generated/repositories.yaml")
 #   import/config/childCacheTime - Cache time for generated child imports (e.g., "1h", "30m")
 #   import/config/fallbackTeam - Default team when no contributor match found (propagated to child imports)
@@ -43,12 +44,20 @@ class Archsight::Import::Handlers::Gitlab < Archsight::Import::Handler
 
   include Archsight::Import::Handlers::CachePruner
 
+  # The pin of the user config, if it is meant for this host
+  def user_fingerprint
+    pinned_host = Archsight::UserConfig.setting("gitlab", "host")
+    return if pinned_host && pinned_host.to_s.strip.downcase != @host.to_s.strip.downcase
+
+    Archsight::UserConfig.setting("gitlab", "fingerprint")&.to_s
+  end
+
   def execute
-    @host = config("host")
+    @host = config("host") || Archsight::UserConfig.setting("gitlab", "host")
     raise "Missing required config: host" unless @host
 
-    @token = ENV.fetch("GITLAB_TOKEN", nil)
-    raise "Missing required environment variable: GITLAB_TOKEN" unless @token
+    @token = Archsight::UserConfig.token("gitlab", aliases: ["GITLAB_TOKEN"])
+    raise "Missing token: set GITLAB_TOKEN, ARCHSIGHT_GITLAB_TOKEN or gitlab.token / gitlab.token_command in the user config" unless @token
 
     @repo_output_path = config("repoOutputPath")
     @child_cache_time = config("childCacheTime")
@@ -59,7 +68,7 @@ class Archsight::Import::Handlers::Gitlab < Archsight::Import::Handler
     @explore_groups = config("exploreGroups") == "true"
     @per_page = config("perPage", default: "100").to_i
     @verify_ssl = config("verifySSL") != "false"
-    @ssl_fingerprint = config("sslFingerprint")
+    @ssl_fingerprint = config("sslFingerprint") || user_fingerprint
 
     # Fetch all projects
     progress.update("Fetching projects from #{@host}")

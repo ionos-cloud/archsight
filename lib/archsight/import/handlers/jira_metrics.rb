@@ -35,8 +35,8 @@ class Archsight::Import::Handlers::JiraMetrics < Archsight::Import::Handler
     @host = config("host")
     raise "Missing required config: host" unless @host
 
-    @token = ENV.fetch("JIRA_TOKEN", nil)
-    raise "Missing required environment variable: JIRA_TOKEN" unless @token
+    @token = Archsight::UserConfig.token("jira", aliases: ["JIRA_TOKEN"])
+    raise "Missing token: set JIRA_TOKEN, ARCHSIGHT_JIRA_TOKEN or jira.token / jira.token_command in the user config" unless @token
 
     @months_to_analyze = config("monthsToAnalyze", default: "6").to_i
     @ignored_teams = parse_list_config(config("ignoredTeams"))

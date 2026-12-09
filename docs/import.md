@@ -182,7 +182,7 @@ Lists repositories from a GitHub organization and generates child Import resourc
 - `GITHUB_TOKEN` - GitHub Personal Access Token (required)
   - Create at: https://github.com/settings/tokens
   - Required scopes: `repo` (private repos) or `public_repo` (public only)
-  - If you have `gh` CLI authenticated: `export GITHUB_TOKEN=$(gh auth token)`
+  - If you have `gh` CLI authenticated: `export GITHUB_TOKEN=$(gh auth token)`, or put `token_command: gh auth token --hostname github.com` in the `github` section of [the user configuration](/doc/configuration) (`token:` there works too, as does `ARCHSIGHT_GITHUB_TOKEN`). GitLab, Gitea and Jira work the same way in their sections
 
 **Output:** Generates `Import:Repo:github:*` resources for each repository.
 

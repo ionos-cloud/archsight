@@ -46,8 +46,8 @@ class Archsight::Import::Handlers::Github < Archsight::Import::Handler
     @org = config("org")
     raise "Missing required config: org" unless @org
 
-    @token = ENV.fetch("GITHUB_TOKEN", nil)
-    raise "Missing required environment variable: GITHUB_TOKEN" unless @token
+    @token = Archsight::UserConfig.token("github", aliases: ["GITHUB_TOKEN"])
+    raise "Missing token: set GITHUB_TOKEN, ARCHSIGHT_GITHUB_TOKEN or github.token / github.token_command in the user config" unless @token
 
     @repo_output_path = config("repoOutputPath")
     @child_cache_time = config("childCacheTime")
