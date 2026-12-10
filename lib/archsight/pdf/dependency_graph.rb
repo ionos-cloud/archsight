@@ -98,7 +98,7 @@ module Archsight
       # bottom. Left to right (the page's) wins unless the other is clearly better.
       def oriented(dot)
         DIRECTIONS.each_with_index.map { |direction, index| [with_direction(dot, direction), index.zero? ? 1.05 : 1.0] }
-                                  .max_by { |candidate, bonus| fit(candidate) * bonus }.first
+                  .max_by { |candidate, bonus| fit(candidate) * bonus }.first
       end
 
       def with_direction(dot, direction)

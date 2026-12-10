@@ -32,12 +32,12 @@ class Archsight::Web::Application < Sinatra::Base
     end
 
     def reload!
-      start = Time.new
+      start = Time.now
       puts "== Reloading ..." if database.verbose
       database.reload!
       load_import_handlers(database)
       warm_text_index(database)
-      dur = (Time.new - start) * 1000
+      dur = (Time.now - start) * 1000
       puts format("== done %0.2f ms", dur) if database.verbose
     end
 

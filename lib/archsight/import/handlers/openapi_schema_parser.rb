@@ -80,7 +80,7 @@ class Archsight::Import::Handlers::OpenAPISchemaParser
     end
 
     # Second pass: track all original names that map to each normalized name
-    # rubocop:disable Style/CombinableLoops -- loops must be separate: first creates entries, second merges
+    # rubocop:disable-next Style/CombinableLoops -- loops must be separate: first creates entries, second merges
     @schemas.each_key do |schema_name|
       next if skip_schema?(schema_name)
 
@@ -91,7 +91,6 @@ class Archsight::Import::Handlers::OpenAPISchemaParser
       original_names = @parsed_objects[normalized_name]["original_names"]
       original_names << schema_name unless original_names.include?(schema_name)
     end
-    # rubocop:enable Style/CombinableLoops
 
     @parsed_objects
   end
