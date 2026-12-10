@@ -49,8 +49,8 @@ module Archsight
         # instead of generating a redundant identical one each.
         def used_container_tints
           @graph.nodes_by_id.values.select { |n| n.container? && !n.anonymous? }
-                                   .map { |n| [n.effective_tint, n.tint_depth.clamp(0, Tint::MAX_SHADE_LEVEL)] }
-                                   .uniq
+                .map { |n| [n.effective_tint, n.tint_depth.clamp(0, Tint::MAX_SHADE_LEVEL)] }
+                .uniq
         end
 
         # Top-to-bottom, from this tint/level's own base color to one shade
