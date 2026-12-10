@@ -204,6 +204,9 @@ class GitAnalyticsTest < Minitest::Test
     run_git("git", "init")
     run_git("git", "config", "user.name", "Test User")
     run_git("git", "config", "user.email", "test@example.com")
+    # The test repository must not depend on the signing settings of the developer's global git config
+    run_git("git", "config", "commit.gpgsign", "false")
+    run_git("git", "config", "tag.gpgsign", "false")
 
     # Create initial commit
     File.write(File.join(@repo_dir, "README.md"), "# Test\n")
