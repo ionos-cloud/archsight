@@ -28,7 +28,7 @@ class GithubHandlerTest < Minitest::Test
     handler = create_handler(org: "test-org")
 
     error = assert_raises(RuntimeError) { handler.execute }
-    assert_equal "Missing required environment variable: GITHUB_TOKEN", error.message
+    assert_equal "Missing token: set GITHUB_TOKEN, ARCHSIGHT_GITHUB_TOKEN or github.token / github.token_command in the user config", error.message
   end
 
   def test_missing_org_config_raises_error

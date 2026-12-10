@@ -50,8 +50,8 @@ class Archsight::Import::Handlers::Gitea < Archsight::Import::Handler
     @host = config("host")
     raise "Missing required config: host" unless @host
 
-    @token = ENV.fetch("GITEA_TOKEN", nil)
-    raise "Missing required environment variable: GITEA_TOKEN" unless @token
+    @token = Archsight::UserConfig.token("gitea", aliases: ["GITEA_TOKEN"])
+    raise "Missing token: set GITEA_TOKEN, ARCHSIGHT_GITEA_TOKEN or gitea.token / gitea.token_command in the user config" unless @token
 
     @org = config("org")
     @scheme = config("scheme", default: "https")

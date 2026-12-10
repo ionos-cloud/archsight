@@ -6,6 +6,9 @@ ENV["APP_ENV"] = "test"
 require "tmpdir"
 ENV["ARCHSIGHT_IMPORT_CACHE_ROOT"] = File.join(Dir.tmpdir, "archsight-test-cache-#{Process.pid}")
 
+# Never read (or depend on) the real user configuration with its tokens
+ENV["ARCHSIGHT_CONFIG"] ||= File.join(Dir.tmpdir, "archsight-test-no-such-config.yaml")
+
 # Suppress warnings from third-party gems (rouge, kramdown)
 $VERBOSE = nil
 

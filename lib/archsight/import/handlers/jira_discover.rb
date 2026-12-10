@@ -36,8 +36,8 @@ class Archsight::Import::Handlers::JiraDiscover < Archsight::Import::Handler
     @host = config("host")
     raise "Missing required config: host" unless @host
 
-    @token = ENV.fetch("JIRA_TOKEN", nil)
-    raise "Missing required environment variable: JIRA_TOKEN" unless @token
+    @token = Archsight::UserConfig.token("jira", aliases: ["JIRA_TOKEN"])
+    raise "Missing token: set JIRA_TOKEN, ARCHSIGHT_JIRA_TOKEN or jira.token / jira.token_command in the user config" unless @token
 
     @min_activity_threshold = config("minActivityThreshold", default: "5").to_i
     @excluded_project_categories = parse_list_config(config("excludedProjectCategories"))

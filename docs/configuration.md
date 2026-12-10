@@ -14,6 +14,10 @@ confluence:
   drawio: true
 jira:
   issue_url: https://jira.example.com/browse/{issue}
+github:
+  token_command: gh auth token --hostname github.com
+gitlab:
+  token: <personal access token>
 ```
 
 The file is optional: a setting that is not in it is taken from the environment, and features that need a setting you have not
@@ -36,7 +40,13 @@ that is set but empty counts as not set.
 | `jira.issue_url` | `ARCHSIGHT_JIRA_ISSUE_URL` | Where the issues live, with `{issue}` in place of the key: `{jira:PROJ-123}` in a page becomes a link, see [Macros](/doc/pages#macros). Only `http(s)` URLs are used |
 | `jira.server` | `ARCHSIGHT_JIRA_SERVER` | Name of the Jira server as Confluence knows it (the `server` parameter of its Jira macro). Needed by the Confluence export when Confluence has more than one Jira server: without it the exported `{jira:KEY}` macros have no server and Confluence shows an error |
 | `jira.server_id` | `ARCHSIGHT_JIRA_SERVER_ID` | Id of that server (the `serverId` parameter). Copy both from the storage format of a Jira macro that already works in Confluence (page "Edit in storage format") |
-| `jira.token` | `ARCHSIGHT_JIRA_TOKEN` | Reserved, nothing uses it yet |
+| `jira.token` | `ARCHSIGHT_JIRA_TOKEN` (also `JIRA_TOKEN`) | Token of the Jira imports (`Jira`, `JiraMetrics`) |
+| `github.token` | `ARCHSIGHT_GITHUB_TOKEN` (also `GITHUB_TOKEN`) | Token of the GitHub import |
+| `gitlab.token` | `ARCHSIGHT_GITLAB_TOKEN` (also `GITLAB_TOKEN`) | Token of the GitLab import |
+| `gitlab.host` | `ARCHSIGHT_GITLAB_HOST` | GitLab host used by a GitLab import that has no `import/config/host` |
+| `gitlab.fingerprint` | `ARCHSIGHT_GITLAB_FINGERPRINT` | SHA256 fingerprint (colon-separated hex) the GitLab certificate is pinned to, for self-signed or internal CAs; used when the import has no `import/config/sslFingerprint`, and only for the host in `gitlab.host` (any host if that is unset) |
+| `gitea.token` | `ARCHSIGHT_GITEA_TOKEN` (also `GITEA_TOKEN`) | Token of the Gitea import |
+| `<github\|gitlab\|gitea\|jira>.token_command` | `ARCHSIGHT_<SECTION>_TOKEN_COMMAND` | A command that prints the token, used when no token is set, e.g. `gh auth token --hostname github.com` or `glab auth token`. Split like a shell line but run without a shell, once per run; its output is never logged |
 | `pdf.typst` | `ARCHSIGHT_PDF_TYPST` | Path of the `typst` command that typesets the [PDF export](/doc/pdf-export), if it is not on the `PATH` |
 | `pdf.dot` | `ARCHSIGHT_PDF_DOT` | Path of Graphviz' `dot` command that draws the dependency graph in the [PDF export](/doc/pdf-export), if it is not on the `PATH`. Without it the PDF of a resource has no graph |
 | `pdf.timeout` | `ARCHSIGHT_PDF_TIMEOUT` | Seconds a PDF may take to typeset before it is cancelled. Default `60` |
